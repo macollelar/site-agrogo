@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroGO - Minha Conta</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;padding:0}
+.page{position:relative;width:100%;overflow:hidden}
+.page img{display:block;width:100%}
+.page a{position:absolute;display:block;text-decoration:none;cursor:pointer}
+.page button{position:absolute;background:transparent;border:none;cursor:pointer}
+.page input[type="text"],.page input[type="email"],.page input[type="tel"]{position:absolute;background:#FFFFFF;border:none;outline:none;font-size:14px;padding:0 12px;box-sizing:border-box;font-family:Arial,sans-serif}
+.page input.readonly{background:#F0F0F0;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="page" style="aspect-ratio:1440/1306">
+<img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/761ee441-61c5-4fd5-844c-4f533eff5632" alt="AgroGO Minha Conta">
+
+<a href="index.html" style="left:6.11%;top:1.0%;width:10.0%;height:4.0%"></a>
+<a href="financas.html" style="left:54.31%;top:2.0%;width:7.08%;height:3.0%"></a>
+<a href="leiloes.html" style="left:63.06%;top:2.0%;width:5.63%;height:3.0%"></a>
+<a href="seguros.html" style="left:70.35%;top:2.0%;width:6.39%;height:3.0%"></a>
+<a href="minha_conta.html" style="left:81.04%;top:2.0%;width:8.61%;height:3.0%"></a>
+
+<a href="minha_conta.html" style="left:7.99%;top:11.0%;width:10.07%;height:2.5%"></a>
+<a href="index.html" style="left:7.99%;top:17.5%;width:5.0%;height:2.5%"></a>
+
+<form onsubmit="event.preventDefault();alert('Dados pessoais salvos!')" style="position:absolute;left:0;top:0;width:100%;height:100%">
+<input type="text" value="João Silva Sauro" style="left:29.03%;top:42.65%;width:29.31%;height:3.68%">
+<input type="text" value="000.000.000-00" class="readonly" readonly style="left:61.94%;top:42.65%;width:29.31%;height:3.68%">
+<input type="email" value="joao@email.com" style="left:29.03%;top:50.08%;width:29.31%;height:3.68%">
+<input type="tel" value="(11) 99999-0000" style="left:61.94%;top:50.38%;width:19.72%;height:3.68%">
+<button type="submit" style="left:82.64%;top:50.38%;width:8.61%;height:2.99%"></button>
+</form>
+
+<form onsubmit="event.preventDefault();alert('Endereço salvo!')" style="position:absolute;left:0;top:0;width:100%;height:100%">
+<input type="text" value="01310-100" style="left:29.03%;top:67.53%;width:13.06%;height:3.68%">
+<input type="text" value="1500" style="left:44.17%;top:67.53%;width:14.17%;height:3.68%">
+<input type="text" value="São Paulo" style="left:60.42%;top:67.53%;width:15.35%;height:3.68%">
+<button type="submit" style="left:82.64%;top:67.84%;width:8.61%;height:2.99%"></button>
+</form>
+
+<button onclick="changePassword()" style="left:29.03%;top:85.5%;width:10.49%;height:2.5%"></button>
+
+<a href="quem_somos.html" style="left:18.67%;top:96.4%;width:12.61%;height:1.8%"></a>
+<a href="governanca.html" style="left:43.61%;top:96.4%;width:6.95%;height:1.8%"></a>
+<a href="sustentabilidade.html" style="left:64.59%;top:96.2%;width:9.96%;height:1.8%"></a>
+</div>
+
+<script>
+function changePassword(){var c=prompt('Senha atual:');if(c){var a=prompt('Nova senha:');var b=prompt('Confirme:');alert(a===b?'Senha alterada!':'Senhas não coincidem!');}}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page img {
+  width: 100%;
+  height: auto;
+}
+
+/* CENTRALIZA O SITE E LIMITA LARGURA */
+body {
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px;
+}
+
+/* MELHORA LEITURA DE TEXTO */
+p {
+line-height: 1.6;
+max-width: 800px;
+}
+
+/* ESPAÇAMENTO GERAL */
+section, div {
+margin-bottom: 20px;
+}
+
+/* DEIXA TUDO MAIS ORGANIZADO */
+.container {
+max-width: 1100px;
+margin: 0 auto;
+}
+
+/* BOTÕES MAIS BONITOS */
+button {
+padding: 10px 20px;
+cursor: pointer;
+}
+
+/* INPUTS MAIS LIMPOS */
+input {
+padding: 10px;
+margin-bottom: 10px;
+width: 100%;
+max-width: 400px;
+}
+
+/* CENTRALIZA FORMULÁRIOS */
+form {
+max-width: 400px;
+margin: 0 auto;
+}
+
+/* HEADER MAIS BONITO */
+header {
+margin-bottom: 30px;
+}
+
+/* LINKS DO MENU */
+nav a {
+margin-right: 15px;
+text-decoration: none;
+}
+
+/* Variables */
+:root {
+  --bg-primary: #F7FAFC;
+  --bg-white: #FFFFFF;
+  --text-main: #2D3748;
+  --color-green-theme: #388251;
+  --color-teal-action: #087E7C;
+}
+
+/* Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Pixel-Perfect Figma Overlay Container */
+.figma-page-container {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.figma-bg-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Interactive overlays exactly mapped in % - strictly NO HOVER ANIMATIONS */
+.interactive-link {
+  position: absolute;
+  cursor: pointer;
+  z-index: 100;
+  border-radius: 4px;
+}
+
+.interactive-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.interactive-input {
+  position: absolute;
+  border: none;
+  background: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #2D3748;
+  padding: 0 12px;
+  z-index: 100;
+  border-radius: 4px;
+}
+
+.interactive-select {
+  position: absolute;
+  border: none;
+  background: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #2D3748;
+  padding: 0 10px;
+  z-index: 100;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.interactive-checkbox {
+  position: absolute;
+  cursor: pointer;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  z-index: 101;
+}
+
+/* Custom Checkbox visual overlay - solid white background to perfectly mask underlying Figma design checkbox */
+.checkbox-visual {
+  position: absolute;
+  border: 1px solid #718096;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  pointer-events: none;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  width: 18px;
+  height: 18px;
+}
+
+.interactive-checkbox:checked + .checkbox-visual {
+  background-color: var(--color-teal-action);
+  border-color: var(--color-teal-action);
+  color: white;
+}
+
+/* Simulator Output Box overlay */
+.sim-result-overlay {
+  position: absolute;
+  z-index: 150;
+  background-color: #FFFFFF;
+  border-left: 5px solid #388251;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: none;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.sim-result-grid-overlay {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  gap: 1rem;
+}
+
+.sim-result-item-overlay h5 {
+  font-size: 0.8rem;
+  color: #718096;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.sim-result-item-overlay p {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #388251;
+}
+
+/* Toast Notifications */
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--bg-white);
+  border-left: 4px solid var(--color-green-theme);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.toast-notification.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-icon {
+  color: var(--color-green-theme);
+  font-size: 1.3rem;
+}
+
+.toast-msg {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

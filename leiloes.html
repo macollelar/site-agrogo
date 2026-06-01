@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroGO - Leilões</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;padding:0}
+.page{position:relative;width:100%;overflow:hidden}
+.page img{display:block;width:100%}
+.page a{position:absolute;display:block;text-decoration:none;cursor:pointer}
+.page button{position:absolute;background:transparent;border:none;cursor:pointer}
+.toast-notification{position:fixed;bottom:24px;right:24px;background:#fff;border-left:4px solid #388251;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,0.15);padding:1rem 1.5rem;display:flex;align-items:center;gap:12px;z-index:1000;transform:translateY(100px);opacity:0;transition:all 0.3s ease;font-family:Arial,sans-serif}
+.toast-notification.show{transform:translateY(0);opacity:1}
+.toast-icon{color:#388251;font-size:1.3rem}
+.toast-msg{font-weight:600;font-size:0.95rem;color:#2D3748}
+</style>
+</head>
+<body>
+<div class="page" style="aspect-ratio:1440/1271">
+<img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/b3ed15fd-cc80-440c-a812-af4afb873b21" alt="AgroGO Leilões">
+
+<a href="index.html" style="left:6.11%;top:0.5%;width:10.0%;height:4.0%"></a>
+<a href="financas.html" style="left:55.35%;top:1.5%;width:7.08%;height:3.0%"></a>
+<a href="leiloes.html" style="left:64.10%;top:1.5%;width:5.63%;height:3.0%"></a>
+<a href="seguros.html" style="left:71.39%;top:1.5%;width:6.39%;height:3.0%"></a>
+<a href="minha_conta.html" style="left:81.04%;top:1.5%;width:8.61%;height:3.0%"></a>
+<a href="minha_conta.html" style="left:90.42%;top:1.18%;width:3.47%;height:3.93%"></a>
+
+<button onclick="placeBid('Nelore PO',42500,this)" style="left:28.26%;top:48.07%;width:15.56%;height:2.99%"></button>
+<button onclick="placeBid('John Deere',185000,this)" style="left:51.88%;top:48.07%;width:15.56%;height:2.99%"></button>
+<button onclick="placeBid('Adubo NPK',7800,this)" style="left:75.49%;top:48.07%;width:15.56%;height:2.99%"></button>
+<button onclick="placeBid('Girolando',38000,this)" style="left:28.26%;top:86.31%;width:15.56%;height:2.99%"></button>
+<button onclick="placeBid('Case IH',195000,this)" style="left:51.88%;top:86.31%;width:15.56%;height:2.99%"></button>
+<button onclick="placeBid('Sementes Soja',14500,this)" style="left:75.49%;top:86.31%;width:15.56%;height:2.99%"></button>
+
+<a href="quem_somos.html" style="left:18.67%;top:96.3%;width:12.61%;height:1.8%"></a>
+<a href="governanca.html" style="left:43.61%;top:96.3%;width:6.95%;height:1.8%"></a>
+<a href="sustentabilidade.html" style="left:64.59%;top:96.1%;width:9.96%;height:1.8%"></a>
+</div>
+
+<div class="toast-notification" id="toast">
+<div class="toast-icon">✓</div>
+<div class="toast-msg" id="toast-msg"></div>
+</div>
+
+<script>
+function placeBid(name, val, btn) {
+  val += 500;
+  document.getElementById('toast-msg').innerText = 'Lance de R$ ' + val.toLocaleString('pt-BR',{minimumFractionDigits:2}) + ' registrado no lote ' + name + '!';
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3500);
+  btn.setAttribute('onclick', "placeBid('" + name + "'," + val + ",this)");
+}
+</script>
+</body>
+</html>

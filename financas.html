@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroGO - Finanças</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="margin:0;padding:0;">
+<div style="position:relative;width:100%;max-width:100%;aspect-ratio:1440/1024;margin:0 auto;overflow:hidden;">
+<img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/aa2c78bc-2a1b-4bc3-a07e-e106c71652e0" style="width:100%;height:100%;display:block;object-fit:cover;">
+
+<a href="index.html" style="position:absolute;left:6.11%;top:1.0%;width:10.0%;height:5.0%;"></a>
+<a href="financas.html" style="position:absolute;left:54.31%;top:2.0%;width:7.08%;height:3.0%;"></a>
+<a href="leiloes.html" style="position:absolute;left:63.06%;top:2.0%;width:5.63%;height:3.0%;"></a>
+<a href="seguros.html" style="position:absolute;left:70.35%;top:2.0%;width:6.39%;height:3.0%;"></a>
+<a href="minha_conta.html" style="position:absolute;left:81.04%;top:2.0%;width:8.61%;height:3.0%;"></a>
+<a href="minha_conta.html" style="position:absolute;left:90.42%;top:1.27%;width:3.47%;height:4.88%;"></a>
+
+<form onsubmit="calculateSimulation(event)" style="position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:none;background:none;">
+<input type="number" id="sim-val" placeholder="R$ 50.000" style="position:absolute;left:68.19%;top:51.5%;width:23.13%;height:4.0%;background:#FFFFFF;border:1px solid #ccc;border-radius:4px;padding:0 10px;font-size:14px;box-sizing:border-box;">
+<select id="sim-term" style="position:absolute;left:68.19%;top:61.5%;width:23.13%;height:4.0%;background:#FFFFFF;border:1px solid #ccc;border-radius:4px;padding:0 10px;font-size:14px;cursor:pointer;box-sizing:border-box;">
+<option value="12">12 meses</option>
+<option value="24" selected>24 meses</option>
+<option value="36">36 meses</option>
+<option value="48">48 meses</option>
+<option value="60">60 meses</option>
+</select>
+<select id="sim-type" style="position:absolute;left:68.19%;top:71.5%;width:23.13%;height:4.0%;background:#FFFFFF;border:1px solid #ccc;border-radius:4px;padding:0 10px;font-size:14px;cursor:pointer;box-sizing:border-box;">
+<option value="custeio">Custeio 6.5%</option>
+<option value="investimento">Investimento 7.2%</option>
+<option value="safra" selected>Safra 8.5%</option>
+</select>
+<button type="submit" style="position:absolute;left:68.19%;top:81.35%;width:23.13%;height:4.49%;background:transparent;border:none;cursor:pointer;"></button>
+</form>
+
+<div id="result-box" style="display:none;position:absolute;left:68.19%;top:87.5%;width:23.13%;background:#FFFFFF;border-radius:8px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.15);font-family:Arial,sans-serif;font-size:13px;box-sizing:border-box;z-index:10;">
+<p style="margin:4px 0;"><strong>Taxa:</strong> <span id="res-tax"></span></p>
+<p style="margin:4px 0;"><strong>Parcela:</strong> <span id="res-pmt"></span></p>
+<p style="margin:4px 0;"><strong>Total:</strong> <span id="res-total"></span></p>
+</div>
+
+<a href="quem_somos.html" style="position:absolute;left:18.67%;top:95.5%;width:12.61%;height:2.0%;"></a>
+<a href="governanca.html" style="position:absolute;left:43.61%;top:95.5%;width:6.95%;height:2.0%;"></a>
+<a href="sustentabilidade.html" style="position:absolute;left:64.59%;top:95.3%;width:9.96%;height:2.0%;"></a>
+</div>
+
+<script>
+function calculateSimulation(event) {
+  event.preventDefault();
+  const val = parseFloat(document.getElementById('sim-val').value);
+  const months = parseInt(document.getElementById('sim-term').value);
+  const type = document.getElementById('sim-type').value;
+  let rateYear = 0.085, rateName = '8.5% a.a.';
+  if (type === 'custeio') { rateYear = 0.065; rateName = '6.5% a.a.'; }
+  else if (type === 'investimento') { rateYear = 0.072; rateName = '7.2% a.a.'; }
+  const rateMonth = rateYear / 12;
+  const pmt = (val * rateMonth) / (1 - Math.pow(1 + rateMonth, -months));
+  const total = pmt * months;
+  document.getElementById('res-tax').innerText = rateName;
+  document.getElementById('res-pmt').innerText = 'R$ ' + pmt.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+  document.getElementById('res-total').innerText = 'R$ ' + total.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+  document.getElementById('result-box').style.display = 'block';
+}
+</script>
+</body>
+</html>
